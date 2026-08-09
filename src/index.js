@@ -1,7 +1,7 @@
-import 'dotenv/config'
+import "dotenv/config";
 import connectDB from "./db/index.js";
 
-console.log(`Hello ${process.env.HELLO}`)
+console.log(`Hello ${process.env.HELLO}`);
 
 // require('dotenv').config({path: './env'})
 
@@ -10,8 +10,15 @@ console.log(`Hello ${process.env.HELLO}`)
 //   path: "./env"
 // })
 
-
 connectDB()
+  .then(() => {
+    app.listen(process.env.PORT || 8000, () => {
+      console.log(`Server is running at port: ${process.env.PORT}`);
+    });
+  })
+  .catch((error) => {
+    console.log(`Mongodb connection failed !!! ${error}`);
+  });
 
 
 
@@ -25,6 +32,12 @@ connectDB()
 
 
 
+
+
+
+
+
+  
 /*
 //way-1
 function connectDB() { //db connected }
@@ -33,7 +46,6 @@ function connectDB() { //db connected }
 connectDB()
 
 */
-
 
 /*
 //way-2 -> with async, ife
