@@ -1,5 +1,7 @@
 import "dotenv/config";
 import connectDB from "./db/index.js";
+import {app} from "./app.js"
+
 
 console.log(`Hello ${process.env.HELLO}`);
 
@@ -19,18 +21,6 @@ connectDB()
   .catch((error) => {
     console.log(`Mongodb connection failed !!! ${error}`);
   });
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -68,9 +58,12 @@ const app = express()
     })
 
   } catch (error) {
+
     console.error(`ERROR: ${error}`)
     throw err
+
   }
+  
 } )()
 
 */
